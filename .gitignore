@@ -42,3 +42,7 @@ next-env.d.ts
 # SQLite database
 *.db
 *.db-journal
+
+# Playwright
+/playwright-report/
+/test-results/

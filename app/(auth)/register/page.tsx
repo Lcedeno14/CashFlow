@@ -1,19 +1,10 @@
-import { Suspense } from "react"
-import { RegisterContent } from "./register-content"
-import { getServerSession } from "next-auth"
-import { redirect } from "next/navigation"
-import { authOptions } from "@/app/api/auth/[...nextauth]/options"
+import type { Metadata } from "next"
+import { RegisterForm } from "@/components/auth-forms"
+import { googleEnabled } from "@/lib/auth"
 
-export default async function RegisterPage() {
-  const session = await getServerSession(authOptions)
+export const metadata: Metadata = { title: "Create account" }
+export const dynamic = "force-dynamic"
 
-  if (session) {
-    redirect("/dashboard")
-  }
-
-  return (
-    <Suspense>
-      <RegisterContent />
-    </Suspense>
-  )
-} 
+export default function RegisterPage() {
+  return <RegisterForm google={googleEnabled()} />
+}

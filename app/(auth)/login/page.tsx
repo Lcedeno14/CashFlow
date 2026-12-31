@@ -1,19 +1,11 @@
-import { Suspense } from "react"
-import { LoginContent } from "./login-content"
-import { getServerSession } from "next-auth"
-import { redirect } from "next/navigation"
-import { authOptions } from "@/app/api/auth/[...nextauth]/options"
+import type { Metadata } from "next"
+import { LoginForm } from "@/components/auth-forms"
+import { googleEnabled } from "@/lib/auth"
 
-export default async function LoginPage() {
-  const session = await getServerSession(authOptions)
+export const metadata: Metadata = { title: "Sign in" }
+export const dynamic = "force-dynamic"
 
-  if (session) {
-    redirect("/dashboard")
-  }
-
-  return (
-    <Suspense>
-      <LoginContent />
-    </Suspense>
-  )
-} 
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string; created?: string }> }) {
+  const { error, created } = await searchParams
+  return <LoginForm google={googleEnabled()} failed={Boolean(error)} created={Boolean(created)} />
+}
